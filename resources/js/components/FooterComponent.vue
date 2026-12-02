@@ -44,7 +44,7 @@ export default {
     data() {
         return {
             email: "a.art.shuhai@gmail.com",
-            address: "1324 11 Ave, SW, #202, Calgary",
+            address: "9919 Fairmount Dr, SE, #203a, Calgary",
         };
     },
     mounted() {

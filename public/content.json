@@ -174,7 +174,8 @@
             "img": "assets/img/uploaded/1796193958-6.jpg",
             "modalDescription": "Explore the quiet beauty of a winter landscape through watercolor. We will work with expressive washes, soft atmospheric transitions, natural textures, and the beautiful contrast between cool winter tones and warm golden accents.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 66,
@@ -189,7 +190,8 @@
             "img": "assets/img/uploaded/1796193997-4.jpg",
             "modalDescription": "Golden trees, crisp blue shadows, and delicate reflections create the atmosphere of a sunlit winter afternoon. Particular attention will be given to color harmony, the direction of light, and expressive brushwork in landscape painting.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 67,
@@ -204,7 +206,8 @@
             "img": "assets/img/uploaded/1796194167-img-0073.png",
             "modalDescription": "Capture the charm of a winter city scene in watercolor. In this workshop, we will focus on soft washes, glowing lights, snowy atmosphere, and the уютный mood of an evening street.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 68,
@@ -219,7 +222,8 @@
             "img": "assets/img/uploaded/1796194332-1.jpg",
             "modalDescription": "Capture the beauty of sunlight filtering through a peaceful winter forest. In this acrylic workshop, we will explore atmospheric perspective, expressive brushwork, and the interplay of warm golden light and cool winter shadows.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 69,
@@ -234,7 +238,8 @@
             "img": "assets/img/uploaded/1796194474-img-0079.png",
             "modalDescription": "Create a dramatic Arctic-inspired landscape filled with northern lights, cool mountain tones, and peaceful reflections. A beautiful workshop for exploring color contrast, atmosphere, and light.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 70,
@@ -249,7 +254,8 @@
             "img": "assets/img/uploaded/1796194633-2.jpg",
             "modalDescription": "Discover the quiet beauty of a winter landscape in acrylic. We will explore atmospheric perspective, expressive brushwork, the subtle colors of snow, and the contrast between sunlit trees and deep, reflective water.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 71,
@@ -264,7 +270,8 @@
             "img": "assets/img/uploaded/1796194784-photo-2026-12-02-08-14-01.jpg",
             "modalDescription": "Discover the expressive possibilities of soft pastels on black paper as we create a striking tiger portrait. We will explore tonal relationships, layering, blending, and varied mark-making techniques to capture volume, fur texture, and the intensity of the tiger’s gaze.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 72,
@@ -279,13 +286,14 @@
             "img": "assets/img/uploaded/1796195012-3.jpg",
             "modalDescription": "A tender moment between a polar bear and its cub unfolds against a glowing winter sky. Through acrylic painting, we will learn to simplify animal forms, create soft color transitions, and convey emotion through composition, expressive brushwork, and the contrast of warm and cool tones.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         },
         {
             "id": 73,
             "eventName": "BEFORE YOU GO ACRYLIC CLASS",
             "startDate": null,
-            "date": "2029-01-29",
+            "date": "2027-01-29",
             "time": "6:00 pm - 9:00 pm",
             "day": "Friday",
             "price": 84,
@@ -294,7 +302,8 @@
             "img": "assets/img/uploaded/1796195231-5.jpg",
             "modalDescription": "As the sun sinks toward the horizon, warm golden hues illuminate the snowy landscape. This acrylic workshop focuses on capturing the luminosity of a winter sunset, creating depth through tonal contrast, and using expressive brushstrokes to bring the composition to life.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
+            "modalDiscount": null,
+            "maxAttendees": 18
         }
     ],
     "regularClasses": [
@@ -305,7 +314,7 @@
             "date": "%",
             "day": "Saturday",
             "price": 231,
-            "location": "1324 11 Ave SW, #202, Calgary",
+            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
             "description": "All supplies provided",
             "img": "photo.webp",
             "modalDescription": "Master visual arts through group lessons designed to your interests and skill level. Explore painting, drawing, and composition at your own pace in a relaxed and supportive environment.",
@@ -319,7 +328,7 @@
             "date": "%",
             "day": "Monday - Friday",
             "price": 75,
-            "location": "1324 11 Ave SW, #202, Calgary",
+            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
             "description": null,
             "img": "adults.JPG",
             "modalDescription": "Creativity, dreams, inspiration - the world of art awaits you! We practice a variety of techniques, materials and subjects in our classes.",
@@ -384,7 +393,7 @@
             }
         ],
         "footerEmail": "a.art.shuhai@gmail.com",
-        "footerAddress": "1324 11 Ave, SW, #202, Calgary"
+        "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
     "updatedAt": "2026-12-02T07:13:02+00:00",
     "lastEventId": 73

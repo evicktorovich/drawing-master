@@ -208,8 +208,8 @@
             <div class="cols">
                 <div>
                     <p><strong>Shuhai Art Studio</strong></p>
-                    <p>1324 11 Ave SW, #202<br>Calgary, AB T3C 0M6</p>
-                    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Shuhai+Art+Studio+1324+11+Ave+SW+Calgary">Open in Google Maps</a></p>
+                    <p>9919 Fairmount Dr SE, #203a<br>Calgary, AB T2J 0S3</p>
+                    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=9919+Fairmount+Dr+SE%2C+Calgary%2C+AB+T2J+0S3">Open in Google Maps</a></p>
                 </div>
                 <div>
                     <p><a href="mailto:{{ $email }}">{{ $email }}</a></p>
@@ -234,7 +234,7 @@
 </main>
 
 <footer>
-    <div class="wrap">© {{ date('Y') }} Shuhai Art Studio · 1324 11 Ave SW, #202, Calgary · <a href="/#events">All classes</a></div>
+    <div class="wrap">© {{ date('Y') }} Shuhai Art Studio · 9919 Fairmount Dr SE, #203a, Calgary · <a href="/#events">All classes</a></div>
 </footer>
 </body>
 </html>

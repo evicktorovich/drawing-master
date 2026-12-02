@@ -254,14 +254,14 @@ class Broadcast
     {
         $unsub = htmlspecialchars(self::unsubUrl($email), ENT_QUOTES, 'UTF-8');
         return '<hr style="border:none;border-top:1px solid #eee;margin:24px 0 16px;">'
-            . '<p style="font-size:12px;color:#999;line-height:1.5;">1324 11 Ave SW #202, Calgary &middot; a.art.shuhai@gmail.com<br>'
+            . '<p style="font-size:12px;color:#999;line-height:1.5;">9919 Fairmount Dr SE #203a, Calgary &middot; a.art.shuhai@gmail.com<br>'
             . 'You are receiving this because you took a class or subscribed at art-shuhai.com. '
             . '<a href="' . $unsub . '" style="color:#999;">Unsubscribe</a>.</p>';
     }
 
     public static function footerText(string $email): string
     {
-        return "1324 11 Ave SW #202, Calgary · a.art.shuhai@gmail.com\n"
+        return "9919 Fairmount Dr SE #203a, Calgary · a.art.shuhai@gmail.com\n"
             . "You are receiving this because you took a class or subscribed at art-shuhai.com.\n"
             . 'Unsubscribe: ' . self::unsubUrl($email);
     }

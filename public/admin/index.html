@@ -289,7 +289,7 @@
           </div>
           <div class="grid-2">
             <div class="field">
-              <label>Max attendees (leave empty for default 12)</label>
+              <label>Max attendees (leave empty for default 10)</label>
               <input type="number" min="1" v-model.number="ev.maxAttendees" @input="markDirty" placeholder="10">
             </div>
             <div class="field">
@@ -818,7 +818,7 @@ createApp({
     const bcSending = ref(''); // '' | 'test' | 'bulk'
     const bcResult = ref(null); // { error:bool, msg }
     const BC_PER_PAGE = 25;
-    const CASL_FOOTER = '— Alevtyna, Shuhai Art Studio\n\n1324 11 Ave SW #202, Calgary · a.art.shuhai@gmail.com\nYou are receiving this because you took a class or subscribed at art-shuhai.com. Unsubscribe (one-click link in the email).';
+    const CASL_FOOTER = '— Alevtyna, Shuhai Art Studio\n\n9919 Fairmount Dr SE #203a, Calgary · a.art.shuhai@gmail.com\nYou are receiving this because you took a class or subscribed at art-shuhai.com. Unsubscribe (one-click link in the email).';
     const bcSubject = ref('New painting workshops at Shuhai Art Studio');
     const bcBody = ref('Hi {name},\n\nIt’s Alevtyna from Shuhai Art Studio. I’d love to see you back at the easel — we have new beginner-friendly painting workshops coming up in Calgary, all materials included.\n\nSee the schedule and reserve your spot: https://art-shuhai.com/#events\n\nHope to paint with you soon!');
     // After a fresh upload the file is committed to GitHub but not yet served by Railway
@@ -1393,8 +1393,8 @@ createApp({
       const list = tab.value === 'events' ? content.value.events : content.value.regularClasses;
       const next = nextClassId();
       const tmpl = tab.value === 'events'
-        ? { id: next, eventName: 'NEW EVENT', startDate: null, date: '2026-01-01', time: '6:00 pm - 9:00 pm', day: null, price: 0, location: '1324 11 Ave SW, #202, Calgary', description: 'Beginner-friendly. All supplies provided', img: '', modalDescription: '', modalIncludes: null, modalDiscount: null }
-        : { id: next, eventName: 'NEW CLASS', time: '6:00 pm - 9:00 pm', date: '%', day: 'Saturday', price: 0, location: '1324 11 Ave SW, #202, Calgary', description: 'All supplies provided', img: '', modalDescription: '', modalIncludes: null, modalDiscount: null };
+        ? { id: next, eventName: 'NEW EVENT', startDate: null, date: '2026-01-01', time: '6:00 pm - 9:00 pm', day: null, price: 0, location: '9919 Fairmount Dr, SE, #203a, Calgary', description: 'Beginner-friendly. All supplies provided', img: '', modalDescription: '', modalIncludes: null, modalDiscount: null }
+        : { id: next, eventName: 'NEW CLASS', time: '6:00 pm - 9:00 pm', date: '%', day: 'Saturday', price: 0, location: '9919 Fairmount Dr, SE, #203a, Calgary', description: 'All supplies provided', img: '', modalDescription: '', modalIncludes: null, modalDiscount: null };
       list.push(tmpl);
       openMap[next] = true;
       markDirty();

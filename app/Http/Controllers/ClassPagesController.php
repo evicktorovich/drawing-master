@@ -32,7 +32,7 @@ class ClassPagesController extends Controller
             'h1' => 'Art classes in Calgary',
             'description' => 'Painting and drawing classes for adults in Calgary with artist Alevtyna: watercolor and acrylic workshops, regular classes and private lessons. Beginner-friendly, all materials included.',
             'intro' => [
-                'Shuhai Art Studio is a small art studio at 1324 11 Ave SW, Calgary, run by Alevtyna — a professional fine arts teacher with over 12 years of teaching experience.',
+                'Shuhai Art Studio is a small art studio at 9919 Fairmount Dr SE, Calgary, run by Alevtyna — a professional fine arts teacher with over 12 years of teaching experience.',
                 'Come to a one-evening workshop and take home a finished painting, join regular classes to build your skills step by step, or book private lessons. Beginners are welcome: every class comes with step-by-step instruction and individual guidance, and all materials are included.',
             ],
             'filter' => 'all',
@@ -250,10 +250,10 @@ class ClassPagesController extends Controller
                     'email' => $email,
                     'address' => [
                         '@type' => 'PostalAddress',
-                        'streetAddress' => '1324 11 Ave SW #202',
+                        'streetAddress' => '9919 Fairmount Dr SE #203a',
                         'addressLocality' => 'Calgary',
                         'addressRegion' => 'AB',
-                        'postalCode' => 'T3C 0M6',
+                        'postalCode' => 'T2J 0S3',
                         'addressCountry' => 'CA',
                     ],
                     'sameAs' => [
