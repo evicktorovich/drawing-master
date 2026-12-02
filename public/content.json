@@ -151,7 +151,7 @@
             "startDate": null,
             "date": "%",
             "time": null,
-            "day": "available year-round",
+            "day": null,
             "price": 84,
             "location": "9919 Fairmount Dr, SE, #203a, Calgary",
             "description": "Beginner-friendly. All supplies provided",
@@ -395,6 +395,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-02T07:13:02+00:00",
+    "updatedAt": "2026-12-02T20:28:21+00:00",
     "lastEventId": 73
 }
