@@ -338,10 +338,10 @@
     ],
     "gallery": {
         "student": [
-            "assets/img/gallery/student_artwork/IMG_1819.webp",
             "assets/img/gallery/student_artwork/IMG_1014.webp",
             "assets/img/uploaded/1780463176-img-8397.jpg",
-            "assets/img/uploaded/1780463527-img-5949.jpg"
+            "assets/img/uploaded/1780463527-img-5949.jpg",
+            "assets/img/uploaded/1796246647-img-6487.jpg"
         ],
         "my": [
             "assets/img/gallery/my_artwork/IMG_7640.webp",
@@ -395,6 +395,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-02T20:28:21+00:00",
+    "updatedAt": "2026-12-02T21:24:31+00:00",
     "lastEventId": 73
 }
