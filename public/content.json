@@ -193,7 +193,7 @@
         },
         {
             "id": 67,
-            "eventName": "SNOWFALL IN THE CITY WATERCOLOR Workshop",
+            "eventName": "SNOWFALL IN THE CITY WATERCOLOR WORKSHOP",
             "startDate": null,
             "date": "2027-01-11",
             "time": "6:00 pm - 9:00 pm",
@@ -386,6 +386,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "1324 11 Ave, SW, #202, Calgary"
     },
-    "updatedAt": "2026-12-02T07:07:37+00:00",
+    "updatedAt": "2026-12-02T07:13:02+00:00",
     "lastEventId": 73
 }
