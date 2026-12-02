@@ -37,11 +37,14 @@ class ClassAnnouncer
      *
      * @return array<string,mixed> summary for the cron log; never contains email addresses
      */
-    public function run(bool $dry = false, bool $force = false): array
+    public function run(bool $dry = false, bool $force = false, ?string $month = null): array
     {
         $now = now(self::TZ);
+        if ($month !== null && $month !== '') {
+            return $this->startMonth(self::parseMonth($month, $now), $now, $dry);
+        }
 
-        $open = DB::table('class_announcement_campaigns')->whereNull('completed_at')->orderBy('id')->first();
+        $open =DB::table('class_announcement_campaigns')->whereNull('completed_at')->orderBy('id')->first();
         if ($open) {
             return $this->continueCampaign($open, $now, $dry);
         }
@@ -86,6 +89,66 @@ class ClassAnnouncer
         ]);
         $campaign = DB::table('class_announcement_campaigns')->where('id', $id)->first();
         return $this->sendBatch($campaign, $now) + ['started' => true, 'month' => $now->format('F')];
+    }
+
+    /**
+     * Start $month's email today, ahead of its 1st, and stop a campaign of another
+     * month that is still going out. Jack, 2026-12-02: two days into the December
+     * email only one December class had spots left — "давай сейчас вместо
+     * декабрьских отправлять январские классы".
+     *
+     * People who already got the stopped email are NOT skipped: this is a different
+     * email. On the 1st of $month the usual run finds classes-YYYY-MM already there
+     * and sends nothing again. Nothing is stopped unless the new email can start now
+     * (sending hours, bookable classes), so a call at the wrong time loses nothing.
+     */
+    private function startMonth(Carbon $month, Carbon $now, bool $dry): array
+    {
+        $key = self::campaignKey($month);
+        if (DB::table('class_announcement_campaigns')->where('campaign', $key)->exists()) {
+            return ['action' => 'idle', 'reason' => 'this month already sent', 'campaign' => $key];
+        }
+        if (!$this->inWindow($now)) {
+            return ['action' => 'waiting', 'reason' => 'outside sending hours', 'campaign' => $key];
+        }
+        $events = $this->monthEvents($month, $now);
+        if (!$events) {
+            return ['action' => 'empty', 'campaign' => $key, 'month' => $month->format('F'),
+                    'reason' => 'no classes with free spots that month'];
+        }
+
+        $open = DB::table('class_announcement_campaigns')->whereNull('completed_at')->get();
+        $stops = $open->map(fn ($c) => ['campaign' => $c->campaign, 'sent' => (int) $c->sent])->all();
+        $summary = ['campaign' => $key, 'classes' => count($events), 'list' => $this->describe($events), 'stops' => $stops];
+        if ($dry) {
+            return ['action' => 'would_start', 'audience' => count(Broadcast::recipients(false, false)['recipients']),
+                    'subject' => self::subject($events)] + $summary;
+        }
+
+        DB::table('class_announcement_campaigns')->whereNull('completed_at')->update(['completed_at' => now('UTC')]);
+        $id = DB::table('class_announcement_campaigns')->insertGetId([
+            'campaign'   => $key,
+            'event_ids'  => json_encode(array_map(fn ($e) => (int) $e['id'], $events)),
+            'subject'    => self::subject($events),
+            'started_at' => now('UTC'),
+            'sent'       => 0,
+        ]);
+        $campaign = DB::table('class_announcement_campaigns')->where('id', $id)->first();
+        return $this->sendBatch($campaign, $now) + ['started' => true, 'month' => $month->format('F'), 'stops' => $stops];
+    }
+
+    /** "2027-01" → first day of that month. Only this month or the next one. */
+    public static function parseMonth(string $month, Carbon $now): Carbon
+    {
+        if (!preg_match('/^\d{4}-\d{2}$/', $month)) {
+            throw new \InvalidArgumentException('month must look like 2027-01');
+        }
+        $start = Carbon::createFromFormat('!Y-m', $month, self::TZ);
+        $this_ = $now->copy()->startOfMonth();
+        if (!$start->equalTo($this_) && !$start->equalTo($this_->copy()->addMonthNoOverflow())) {
+            throw new \InvalidArgumentException('month must be this month or the next one');
+        }
+        return $start;
     }
 
     /**
@@ -345,13 +408,16 @@ class ClassAnnouncer
             $url = $h(Broadcast::clickUrl($campaign, $email, self::link($e, $campaign)));
             $img = $h(EventLinks::imageUrl($e['img'] ?? ''));
             $desc = trim((string) ($e['description'] ?? ''));
+            // The studio moved in January 2027: regulars must not head to the old address.
+            $where = trim((string) ($e['location'] ?? ''));
             $rows .= '<tr>'
                 . '<td width="120" valign="top" style="padding:0 16px 22px 0;">'
                 . '<a href="' . $url . '"><img src="' . $img . '" width="120" alt="' . $h(self::title((string) $e['eventName'])) . '" style="display:block;width:120px;height:auto;border-radius:6px;border:0;"></a></td>'
                 . '<td valign="top" style="padding:0 0 22px 0;">'
                 . '<div style="font-family:Georgia,serif;font-size:17px;line-height:1.3;color:#222;margin:0 0 4px;">' . $h(self::title((string) $e['eventName'])) . '</div>'
                 . '<div style="font-size:14px;color:#555;margin:0 0 2px;">' . $h(self::when($e)) . '</div>'
-                . '<div style="font-size:14px;color:#555;margin:0 0 6px;">' . $h(self::price($e['price'] ?? 0)) . '</div>'
+                . '<div style="font-size:14px;color:#555;margin:0 0 ' . ($where !== '' ? '2' : '6') . 'px;">' . $h(self::price($e['price'] ?? 0)) . '</div>'
+                . ($where !== '' ? '<div style="font-size:14px;color:#555;margin:0 0 6px;">' . $h($where) . '</div>' : '')
                 . ($desc !== '' ? '<div style="font-size:14px;color:#333;margin:0 0 8px;">' . $h($desc) . '</div>' : '')
                 . '<a href="' . $url . '" style="display:inline-block;background:#222;color:#fff;font-size:14px;padding:8px 16px;border-radius:5px;text-decoration:none;">Book your spot</a>'
                 . '</td></tr>';
@@ -373,6 +439,7 @@ class ClassAnnouncer
             $out .= self::title((string) $e['eventName']) . "\n"
                 . self::when($e) . "\n"
                 . self::price($e['price'] ?? 0) . "\n"
+                . (trim((string) ($e['location'] ?? '')) !== '' ? trim((string) $e['location']) . "\n" : '')
                 . (trim((string) ($e['description'] ?? '')) !== '' ? trim((string) $e['description']) . "\n" : '')
                 . 'Book: ' . self::link($e, $campaign) . "\n\n";
         }

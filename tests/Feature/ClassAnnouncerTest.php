@@ -162,6 +162,86 @@ class ClassAnnouncerTest extends TestCase
         $this->assertSame('this month already sent', (new ClassAnnouncer())->run(false, true)['reason']);
     }
 
+    private const JANUARY_CLASS = [
+        'id' => 65, 'eventName' => 'ALONG THE WINTER CREEK WATERCOLOR WORKSHOP', 'date' => '2027-01-04', 'day' => 'Monday',
+        'time' => '6:00 pm - 9:00 pm', 'price' => 84, 'img' => 'assets/img/uploaded/creek.jpg',
+        'location' => '9919 Fairmount Dr, SE, #203a, Calgary',
+    ];
+
+    public function test_next_months_email_can_start_early_and_replaces_the_one_still_going(): void
+    {
+        $people = [];
+        $total = 2 * ClassAnnouncer::DAILY_CAP + 5;      // December needs three days
+        for ($i = 1; $i <= $total; $i++) {
+            $people["p{$i}@example.com"] = "Person {$i}";
+        }
+        $this->clients($people);
+        $this->catalog([self::DECEMBER_CLASS, self::JANUARY_CLASS]);
+
+        // December goes out on the 1st as usual and runs into the daily cap.
+        $this->at('2026-12-01 10:00');
+        $this->assertSame(ClassAnnouncer::DAILY_CAP, $this->run_()['sent_now']);
+
+        // Next day, by hand: January instead. Today's cap is used up by December
+        // already, so January waits for tomorrow — but December is stopped now.
+        $this->at('2026-12-02 10:00');
+        $this->run_();   // the cron took today's share for December
+        $this->at('2026-12-02 11:00');
+        $dry = (new ClassAnnouncer())->run(true, false, '2027-01');
+        $this->assertSame('would_start', $dry['action']);
+        $this->assertSame([['campaign' => 'classes-2026-12', 'sent' => 2 * ClassAnnouncer::DAILY_CAP]], $dry['stops']);
+
+        $this->clients($people + ['new@example.com' => 'New']);
+        $this->at('2026-12-02 12:00');
+        $start = (new ClassAnnouncer())->run(false, true, '2027-01');
+        $this->assertSame('daily cap reached', $start['reason']);
+        $this->assertTrue($start['started']);
+        $this->assertSame('January', $start['month']);
+        $this->assertNotNull(DB::table('class_announcement_campaigns')->where('campaign', 'classes-2026-12')->value('completed_at'));
+
+        // The hourly cron carries on with January, December's leftover is not sent.
+        $sentBefore = count($this->sentMessages());
+        $this->at('2026-12-03 10:00');
+        $next = $this->run_();
+        $this->assertSame('classes-2027-01', $next['campaign']);
+        $this->assertSame(ClassAnnouncer::DAILY_CAP, $next['sent_now']);
+        $january = array_slice($this->sentMessages(), $sentBefore);
+        foreach ($january as $m) {
+            $this->assertSame('January class at Shuhai Art Studio: Along the Winter Creek Watercolor Workshop', $m['subject']);
+            $this->assertStringContainsString('9919 Fairmount Dr, SE, #203a, Calgary', $m['html']);
+            $this->assertStringContainsString('9919 Fairmount Dr, SE, #203a, Calgary', $m['text']);
+            $this->assertStringNotContainsString('Winter Lights', $m['html']);
+        }
+
+        $this->at('2026-12-04 10:00');
+        $this->run_();
+        $this->at('2026-12-05 10:00');
+        $this->assertSame(0, $this->run_()['remaining']);
+        // Everyone gets January, including those who already had December, and nobody twice.
+        $this->assertSame($total + 1, DB::table('broadcast_sent')->where('campaign', 'classes-2027-01')->count());
+        $this->assertSame(2 * ClassAnnouncer::DAILY_CAP, DB::table('broadcast_sent')->where('campaign', 'classes-2026-12')->count());
+
+        // On January 1st nothing goes out again.
+        $this->at('2027-01-01 10:00');
+        $this->assertSame('this month already sent', $this->run_()['reason']);
+    }
+
+    public function test_an_early_start_outside_sending_hours_or_for_a_far_month_stops_nothing(): void
+    {
+        $this->catalog([self::DECEMBER_CLASS, self::JANUARY_CLASS]);
+        $this->at('2026-12-01 10:00');
+        $this->run_();
+        DB::table('class_announcement_campaigns')->update(['completed_at' => null]);
+
+        $this->at('2026-12-02 20:00');
+        $this->assertSame('outside sending hours', (new ClassAnnouncer())->run(false, true, '2027-01')['reason']);
+        $this->assertSame(1, DB::table('class_announcement_campaigns')->whereNull('completed_at')->count());
+
+        $this->at('2026-12-02 10:00');
+        $this->expectException(\InvalidArgumentException::class);
+        (new ClassAnnouncer())->run(false, true, '2027-02');
+    }
+
     public function test_sold_out_and_same_day_classes_are_left_out(): void
     {
         $soldOut = array_merge(self::NATURES_MIRROR, ['maxAttendees' => 1]);

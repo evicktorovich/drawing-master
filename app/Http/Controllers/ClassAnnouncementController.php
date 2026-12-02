@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Log;
  *   dry=1             report what would happen, change nothing
  *   preview_to=EMAIL  send one [TEST] copy of the next monthly email there, change nothing
  *   force=1           send this month's email today although it isn't the 1st (catch-up)
+ *   month=YYYY-MM     start that month's email now (this month or next), stopping one of another month still going
  *   stats=CAMPAIGN    opens / clicks / bookings of a campaign (what the admin "Email stats" tab shows)
  *
  * The same call also runs the review requests (App\Support\ReviewRequester) and
@@ -76,7 +77,7 @@ class ClassAnnouncementController extends Controller
                 Log::error('Review requests failed', ['err' => $e->getMessage()]);
                 $reviews = ['action' => 'error', 'error' => substr($e->getMessage(), 0, 300)];
             }
-            $result = $announcer->run($request->boolean('dry'), $request->boolean('force'));
+            $result = $announcer->run($request->boolean('dry'), $request->boolean('force'), trim((string) $request->input('month', '')));
             $result['reviews'] = $reviews;
             return response()->json($result);
         } catch (\Throwable $e) {
