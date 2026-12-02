@@ -130,22 +130,6 @@
             "bookedOffline": 8
         },
         {
-            "id": 62,
-            "eventName": "FRAMED CHRISTMAS WATERCOLOR POSTERS",
-            "startDate": null,
-            "date": "2026-12-11",
-            "time": "6:00 pm - 9:00 pm",
-            "day": "Friday",
-            "price": 84,
-            "location": "1324 11 Ave SW, #202, Calgary",
-            "description": "Beginner-friendly. All supplies provided",
-            "img": "assets/img/uploaded/1795538243-img-8521.png",
-            "modalDescription": "Give traditional Christmas motifs a fresh artistic touch! Discover how to combine transparent watercolor washes, subtle colour transitions, and fine brushwork to create elegant holiday illustrations. Complete your piece with a decorative frame, transforming a simple sheet of watercolor paper into a festive artwork ready to display.",
-            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; еake home your finished artwork at the end of the workshop.",
-            "modalDiscount": null,
-            "bookedOffline": 2
-        },
-        {
             "id": 63,
             "eventName": "HOLIDAY RIDE WATERCOLOR CLASS",
             "startDate": null,
@@ -160,6 +144,22 @@
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; еake home your finished artwork at the end of the workshop.",
             "modalDiscount": null,
             "bookedOffline": 8
+        },
+        {
+            "id": 64,
+            "eventName": "GIVE THE GIFT OF CREATIVITY!",
+            "startDate": null,
+            "date": "%",
+            "time": "available year-round",
+            "day": null,
+            "price": 84,
+            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
+            "description": "Beginner-friendly. All supplies provided",
+            "img": "assets/img/uploaded/1796186057-ph-7.jpg",
+            "modalDescription": "Shuhai Art Studio gift certificate is a wonderful way to treat someone special to an inspiring artistic experience. Perfect for beginners and art lovers alike, it offers the opportunity to explore painting, discover new skills, and enjoy meaningful creative time.\n\nAvailable in digital and printed formats.",
+            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
+            "modalDiscount": null,
+            "maxAttendees": null
         }
     ],
     "regularClasses": [
@@ -251,6 +251,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "1324 11 Ave, SW, #202, Calgary"
     },
-    "updatedAt": "2026-12-02T04:25:14+00:00",
-    "lastEventId": 63
+    "updatedAt": "2026-12-02T04:34:41+00:00",
+    "lastEventId": 64
 }
