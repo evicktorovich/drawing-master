@@ -31,7 +31,7 @@
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; еake home your finished artwork at the end of the workshop.",
             "modalDiscount": null,
             "maxAttendees": 10,
-            "bookedOffline": 7
+            "bookedOffline": 6
         },
         {
             "id": 56,
@@ -364,6 +364,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-03T13:56:25+00:00",
+    "updatedAt": "2026-12-03T21:13:53+00:00",
     "lastEventId": 73
 }
