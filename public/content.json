@@ -1,21 +1,6 @@
 {
     "events": [
         {
-            "id": 41,
-            "eventName": "5-WEEK PAINTING COURSE: “PLAYING WITH WATERCOLOR”",
-            "startDate": null,
-            "date": "2026-11-02",
-            "time": "11:00 am - 2:00 pm",
-            "day": "Mondays",
-            "price": 367.5,
-            "location": "1324 11 Ave SW, #202, Calgary",
-            "description": "Beginner-friendly. All supplies provided",
-            "img": "assets/img/uploaded/1790125906-img-4477.png",
-            "modalDescription": "Through guided exercises and creative projects, we’ll explore the unique properties of watercolor — transparency, flow, granulation, layering, and the interaction of water and pigment. You’ll learn a variety of techniques, discover how different effects are created, and understand when and why to use them.\n\nEach week combines experimentation with practical application, helping you gain more confidence and freedom with watercolor.\n\nIn the final class, you’ll bring everything together in your own painting, choosing and combining the techniques and effects you’ve explored throughout the course.",
-            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; еake home your finished artwork at the end of the workshop.",
-            "modalDiscount": null
-        },
-        {
             "id": 52,
             "eventName": "SUNSET GLOW ACRYLIC WORKSHOP",
             "startDate": null,
@@ -130,22 +115,6 @@
             "bookedOffline": 8
         },
         {
-            "id": 63,
-            "eventName": "HOLIDAY RIDE WATERCOLOR CLASS",
-            "startDate": null,
-            "date": "2026-11-27",
-            "time": "6:00 pm - 9:00 pm",
-            "day": "FRIDAY",
-            "price": 84,
-            "location": "1324 11 Ave SW, #202, Calgary",
-            "description": "Beginner-friendly. All supplies provided",
-            "img": "assets/img/uploaded/1795623297-img-7175-2.png",
-            "modalDescription": "Create a charming winter watercolor featuring a vintage car filled with holiday gifts. Learn to paint soft snowy atmosphere, glowing light, and beautiful watercolor textures.",
-            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; еake home your finished artwork at the end of the workshop.",
-            "modalDiscount": null,
-            "bookedOffline": 8
-        },
-        {
             "id": 64,
             "eventName": "GIFT CERTIFICATE",
             "startDate": null,
@@ -204,7 +173,7 @@
             "location": "9919 Fairmount Dr, SE, #203a, Calgary",
             "description": "Beginner-friendly. All supplies provided",
             "img": "assets/img/uploaded/1796194167-img-0073.png",
-            "modalDescription": "Capture the charm of a winter city scene in watercolor. In this workshop, we will focus on soft washes, glowing lights, snowy atmosphere, and the уютный mood of an evening street.",
+            "modalDescription": "Capture the charm of a winter city scene in watercolor. In this workshop, we will focus on soft washes, glowing lights, snowy atmosphere, and the cozy mood of an evening street.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
             "modalDiscount": null,
             "maxAttendees": 18
@@ -395,6 +364,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-02T21:24:31+00:00",
+    "updatedAt": "2026-12-03T04:23:34+00:00",
     "lastEventId": 73
 }
