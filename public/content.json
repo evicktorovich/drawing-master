@@ -290,6 +290,22 @@
             "modalDiscount": null,
             "bookedOffline": 2,
             "maxAttendees": 10
+        },
+        {
+            "id": 75,
+            "eventName": "THE LANGUAGE OF FORM: 5-WEEK MULTI-MEDIA ART COURSE",
+            "startDate": "January 15 -",
+            "date": "2027-01-13",
+            "time": "1:00 pm - 4:00 pm",
+            "day": "Wednesdays",
+            "price": 367.5,
+            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
+            "description": "Beginner-friendly. All supplies provided",
+            "img": "assets/img/uploaded/1796615422-img-0355.jpeg",
+            "modalDescription": "Learn to observe, analyse, and depict everyday objects through the study of simple geometric forms, using a variety of artistic materials and techniques.",
+            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
+            "modalDiscount": null,
+            "maxAttendees": 18
         }
     ],
     "regularClasses": [
@@ -381,6 +397,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-04T18:42:18+00:00",
-    "lastEventId": 74
+    "updatedAt": "2026-12-07T03:50:43+00:00",
+    "lastEventId": 75
 }
