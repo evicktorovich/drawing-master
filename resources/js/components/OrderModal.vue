@@ -24,11 +24,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="modal-body-information d-flex align-items-center gap-2">
+                        <div v-if="(selectedEvent.date && selectedEvent.date !== '%') || selectedEvent.day"
+                             class="modal-body-information d-flex align-items-center gap-2">
                             <img src="assets/img/icon-date.svg" alt="date">
                             Date: {{ getFormattedEventDateForPayload(selectedEvent.date, selectedEvent.day) }}
                         </div>
-                        <div class="modal-body-information d-flex align-items-center gap-2">
+                        <div v-if="selectedEvent.time" class="modal-body-information d-flex align-items-center gap-2">
                             <img src="assets/img/icon_time.svg" alt="time">
                             Time: {{ selectedEvent.time }}
                         </div>

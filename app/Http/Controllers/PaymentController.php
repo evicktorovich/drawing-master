@@ -33,7 +33,7 @@ class PaymentController extends Controller
                 'eventId'        => 'required|integer',
                 'eventName'      => 'required|string',
                 'eventDate'      => 'required|string',
-                'eventTime'      => 'required|string',
+                'eventTime'      => 'nullable|string',
                 'eventLocation'  => 'required|string',
                 'name'           => 'required|string',
                 'email'          => 'required|email',
@@ -88,7 +88,7 @@ class PaymentController extends Controller
                 'price'          => $validated['price'],
                 'eventName'      => $validated['eventName'],
                 'eventDate'      => $validated['eventDate'],
-                'eventTime'      => $validated['eventTime'],
+                'eventTime'      => $validated['eventTime'] ?? null,
                 'eventLocation'  => $validated['eventLocation'],
                 'seats'          => $seats,
                 'security_nonce' => $validated['security_nonce'],
@@ -114,7 +114,7 @@ class PaymentController extends Controller
                     'event_id'       => $validated['eventId'],
                     'event_name'     => $validated['eventName'],
                     'event_date'     => $validated['eventDate'],
-                    'event_time'     => $validated['eventTime'],
+                    'event_time'     => $validated['eventTime'] ?? null,
                     'event_location' => $validated['eventLocation'],
                     'event_price'    => $validated['price'],
                     'payment_status' => 'pending',
@@ -237,7 +237,7 @@ class PaymentController extends Controller
     {
         $event = ClassSeats::event($eventId);
 
-        return $event === null ? null : ClassSeats::spotsLeft($event);
+        return $event === null || ClassSeats::isUndated($event) ? null : ClassSeats::spotsLeft($event);
     }
 
     private function buildEventDescription(array $data): string

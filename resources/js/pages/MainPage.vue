@@ -57,16 +57,16 @@
                                         {{ copiedSlug === eventSlug(event, 'event') ? 'Copied' : 'Share' }}
                                     </button>
                                     <div v-if="isSoldOut(event.id)" class="events-block-corner-badge events-block-corner-badge--soldout">SOLD OUT</div>
-                                    <div v-else class="events-block-corner-badge"
+                                    <div v-else-if="!isUndated(event)" class="events-block-corner-badge"
                                          :class="{ 'events-block-corner-badge--low': spotsLeft(event.id) <= 3 }">
                                         {{ spotsLeft(event.id) }} {{ spotsLeft(event.id) === 1 ? 'spot' : 'spots' }} left
                                     </div>
                                     <div class="events-block-container d-flex flex-column justify-content-between">
                                         <div class="events-block-container-content">
                                             <div class="events-block-title">{{event.eventName}}</div>
-                                            <div class="events-block-information d-flex align-items-center">
+                                            <div v-if="!isUndated(event) || event.day || event.time" class="events-block-information d-flex align-items-center">
                                                 <img src="assets/img/icon-date.svg" alt="date">
-                                                {{event.day}} {{event.startDate}} {{ getFormatedDate(event.date) }},  {{event.time}}
+                                                {{event.day}} {{event.startDate}} {{ getFormatedDate(event.date) }}<template v-if="event.time">,  {{event.time}}</template>
                                             </div>
                                             <div class="events-block-information d-flex align-items-center">
                                                 <img src="assets/img/icon-price.svg" alt="price">
@@ -375,7 +375,7 @@ export default {
         openEventModal(eventObj, type, options) {
             if (!options || options.updateUrl !== false) this.pushEventUrl(eventObj, type);
             // Regular classes recur and have no capacity — no ceiling to pass.
-            const spotsLeft = type === 'event' ? this.spotsLeft(eventObj.id) : null;
+            const spotsLeft = type === 'event' && !this.isUndated(eventObj) ? this.spotsLeft(eventObj.id) : null;
             this.$refs.productModal.openModal(eventObj, type, spotsLeft);
         },
         openWaitlistModal(event, options) {
@@ -497,9 +497,14 @@ export default {
             const paid = this.availability[event.id] || 0;
             return paid + this.eventOfflineBooked(event);
         },
+        // No date ('%'): a gift certificate or the like — no seats, never sold out.
+        isUndated(event) {
+            const date = event && event.date;
+            return !date || date === '%';
+        },
         isSoldOut(eventId) {
             const event = (this.events || []).find(e => e.id === eventId);
-            if (!event) return false;
+            if (!event || this.isUndated(event)) return false;
             return this.bookedTotal(event) >= this.eventCap(event);
         },
         spotsLeft(eventId) {

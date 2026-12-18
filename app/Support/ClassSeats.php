@@ -32,6 +32,17 @@ class ClassSeats
         return null;
     }
 
+    /**
+     * No date ('%' or empty): a gift certificate or the like, not a class
+     * with seats. Never sells out.
+     */
+    public static function isUndated(array $event): bool
+    {
+        $date = (string) ($event['date'] ?? '');
+
+        return $date === '' || $date === '%';
+    }
+
     /** Per-class override, otherwise the studio-wide default. */
     public static function capacity(array $event): int
     {

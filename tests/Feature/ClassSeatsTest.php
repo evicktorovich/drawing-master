@@ -164,4 +164,41 @@ class ClassSeatsTest extends TestCase
 
         $this->assertSame(['13' => 2], ClassSeats::paidByClass());
     }
+
+    /** A gift certificate: no date, no time, nothing to sell out. */
+    private const GIFT_CERTIFICATE = [
+        'id' => 64,
+        'eventName' => 'GIFT CERTIFICATE',
+        'date' => '%',
+        'time' => null,
+        'day' => null,
+        'price' => 84,
+        'location' => '9919 Fairmount Dr, SE, #203a, Calgary',
+    ];
+
+    public function test_a_gift_certificate_checks_out_without_a_time_and_never_sells_out(): void
+    {
+        $certificate = self::GIFT_CERTIFICATE + ['bookedOffline' => 50];
+        $this->catalog([$certificate]);
+        config(['services.stripe.secret' => null]);
+
+        $response = $this->postJson('/api/create-checkout-session', [
+            'price' => 84,
+            'eventId' => 64,
+            'eventName' => 'GIFT CERTIFICATE',
+            'eventDate' => 'Every day',
+            'eventTime' => null,
+            'eventLocation' => $certificate['location'],
+            'seats' => 2,
+            'name' => 'Buyer',
+            'email' => 'buyer@example.com',
+            'phone' => '4030000000',
+            'message' => 'For my sister',
+        ]);
+
+        // Validation and the capacity check passed; it got as far as Stripe.
+        $response->assertStatus(500)->assertJson(['details' => 'Stripe secret key is not configured.']);
+        $this->assertTrue(ClassSeats::isUndated($certificate));
+        $this->assertFalse(ClassSeats::isUndated(self::SUN_CROWNED));
+    }
 }
