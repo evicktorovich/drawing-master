@@ -280,7 +280,7 @@
             "time": "-",
             "date": "%",
             "day": "Monday - Friday",
-            "price": 75,
+            "price": 70,
             "location": "9919 Fairmount Dr, SE, #203a, Calgary",
             "description": null,
             "img": "adults.JPG",
@@ -348,6 +348,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-17T17:39:10+00:00",
+    "updatedAt": "2026-12-18T20:49:57+00:00",
     "lastEventId": 77
 }
