@@ -1,7 +1,8 @@
 <template>
     <footer class="footer">
         <div>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d552.8726910502835!2d-114.0929368359429!3d51.04345265867562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x53716fdc213102af%3A0x46c983738ba5eecf!2zMTMyNCAxMSBBdmUgU1csIENhbGdhcnksIEFCIFQzQyAwTTYsINCa0LDQvdCw0LTQsA!5e0!3m2!1suk!2ssk!4v1735054037375!5m2!1suk!2ssk"
+            <iframe src="https://maps.google.com/maps?q=9919+Fairmount+Dr+SE+%23203a,+Calgary,+AB&hl=en&z=16&output=embed"
+                    title="Shuhai Art Studio on Google Maps"
                     style="border:0;"
                     allowfullscreen=""
                     loading="lazy"
