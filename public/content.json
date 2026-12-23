@@ -114,22 +114,6 @@
             "maxAttendees": 18
         },
         {
-            "id": 68,
-            "eventName": "SUNLIGHT ACRYLIC WORKSHOP",
-            "startDate": null,
-            "date": "2027-01-13",
-            "time": "6:00 pm - 9:00 pm",
-            "day": "Wednesday",
-            "price": 84,
-            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
-            "description": "Beginner-friendly. All supplies provided",
-            "img": "assets/img/uploaded/1796194332-1.jpg",
-            "modalDescription": "Capture the beauty of sunlight filtering through a peaceful winter forest. In this acrylic workshop, we will explore atmospheric perspective, expressive brushwork, and the interplay of warm golden light and cool winter shadows.",
-            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null,
-            "maxAttendees": 18
-        },
-        {
             "id": 69,
             "eventName": "NORTHERN LIGHTS WATERCOLOR  WORKSHOP",
             "startDate": null,
@@ -348,6 +332,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-18T20:49:57+00:00",
+    "updatedAt": "2026-12-23T21:52:06+00:00",
     "lastEventId": 77
 }
