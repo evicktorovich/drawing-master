@@ -176,6 +176,22 @@
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
             "modalDiscount": null,
             "maxAttendees": 18
+        },
+        {
+            "id": 78,
+            "eventName": "NORTHERN LIGHTS WATERCOLOR  WORKSHOP",
+            "startDate": null,
+            "date": "2027-01-29",
+            "time": "6:00 pm - 9:00 pm",
+            "day": "Friday",
+            "price": 84,
+            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
+            "description": "Beginner-friendly. All supplies provided",
+            "img": "assets/img/uploaded/1798261921-img-0079.png",
+            "modalDescription": "Create a dramatic Arctic-inspired landscape filled with northern lights, cool mountain tones, and peaceful reflections. A beautiful workshop for exploring color contrast, atmosphere, and light.",
+            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
+            "modalDiscount": null,
+            "maxAttendees": 18
         }
     ],
     "regularClasses": [
@@ -267,6 +283,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-26T03:58:43+00:00",
-    "lastEventId": 77
+    "updatedAt": "2026-12-26T05:12:29+00:00",
+    "lastEventId": 78
 }
