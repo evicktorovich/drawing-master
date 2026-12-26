@@ -33,38 +33,6 @@
             "maxAttendees": null
         },
         {
-            "id": 65,
-            "eventName": "ALONG THE WINTER CREEK  WATERCOLOR WORKSHOP",
-            "startDate": null,
-            "date": "2027-01-04",
-            "time": "6:00 pm - 9:00 pm",
-            "day": "Monday",
-            "price": 84,
-            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
-            "description": "Beginner-friendly. All supplies provided",
-            "img": "assets/img/uploaded/1796193958-6.jpg",
-            "modalDescription": "Explore the quiet beauty of a winter landscape through watercolor. We will work with expressive washes, soft atmospheric transitions, natural textures, and the beautiful contrast between cool winter tones and warm golden accents.",
-            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null,
-            "maxAttendees": 18
-        },
-        {
-            "id": 66,
-            "eventName": "SNOWY BANKS ACRYLIC WORKSHOP",
-            "startDate": null,
-            "date": "2027-01-08",
-            "time": "6:00 pm - 9:00 pm",
-            "day": "Friday",
-            "price": 84,
-            "location": "9919 Fairmount Dr, SE, #203a, Calgary",
-            "description": "Beginner-friendly. All supplies provided",
-            "img": "assets/img/uploaded/1796193997-4.jpg",
-            "modalDescription": "Golden trees, crisp blue shadows, and delicate reflections create the atmosphere of a sunlit winter afternoon. Particular attention will be given to color harmony, the direction of light, and expressive brushwork in landscape painting.",
-            "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
-            "modalDiscount": null,
-            "maxAttendees": 18
-        },
-        {
             "id": 67,
             "eventName": "SNOWFALL IN THE CITY WATERCOLOR WORKSHOP",
             "startDate": null,
@@ -299,6 +267,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-26T03:42:13+00:00",
+    "updatedAt": "2026-12-26T03:58:43+00:00",
     "lastEventId": 77
 }
