@@ -27,7 +27,7 @@
             "location": "9919 Fairmount Dr, SE, #203a, Calgary",
             "description": "Beginner-friendly. All supplies provided",
             "img": "assets/img/uploaded/1796189027-photo-2026-12-02-07-22-52.jpg",
-            "modalDescription": "Shuhai Art Studio gift certificate is a wonderful way to treat someone special to an inspiring artistic experience. Perfect for beginners and art lovers alike, it offers the opportunity to explore painting, discover new skills, and enjoy meaningful creative time.\n\nAvailable in digital and printed formats.",
+            "modalDescription": "Shuhai Art Studio gift certificate is a wonderful way to treat someone special to an inspiring artistic experience. Perfect for beginners and art lovers alike, it offers the opportunity to explore painting, discover new skills, and enjoy meaningful creative time.\n\nHow to purchase a gift certificate\n\nWhen completing the order form, please enter your own email address so I can send the gift certificate directly to you. In the “Message” field, please provide the name of the gift recipient so I can personalize the certificate.\n\nAvailable in digital and printed formats.",
             "modalIncludes": "All art materials provided; step-by-step instruction and individual guidance; сomplimentary snacks and refreshments; take home your finished artwork at the end of the workshop.",
             "modalDiscount": null,
             "maxAttendees": null
@@ -283,6 +283,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2026-12-26T05:12:29+00:00",
+    "updatedAt": "2026-12-27T22:29:18+00:00",
     "lastEventId": 78
 }
