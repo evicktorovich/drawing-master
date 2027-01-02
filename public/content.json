@@ -275,7 +275,7 @@
         },
         {
             "id": 84,
-            "eventName": "CUTTING THROUGH THE AIR TEXTURE CLASS",
+            "eventName": "CUTTING THROUGH THE AIR TEXTURED ACRYLIC CLASS",
             "startDate": null,
             "date": "2027-02-19",
             "time": "6:00 pm - 9:00 pm",
@@ -411,6 +411,6 @@
         "footerEmail": "a.art.shuhai@gmail.com",
         "footerAddress": "9919 Fairmount Dr, SE, #203a, Calgary"
     },
-    "updatedAt": "2027-01-02T03:03:18+00:00",
+    "updatedAt": "2027-01-02T03:09:53+00:00",
     "lastEventId": 86
 }
